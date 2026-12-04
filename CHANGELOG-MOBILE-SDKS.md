@@ -1,5 +1,46 @@
 # Mobile SDKs Changelog
 
+# [13.4.0](https://github.com/jitsi/jitsi-meet/releases/tag/mobile-sdk-13.4.0) (2026-12-04)
+
+## Changes
+
+[Full changelog](https://github.com/jitsi/jitsi-meet/compare/mobile-sdk-13.3.0...mobile-sdk-13.4.0)
+
+### Common
+
+- Add support for custom native video frame processors: register one with `registerVideoFrameProcessor` and apply it with the `nativeVideoEffect` config key.
+- External API: fix conference events for joins that end early, breakout room switches and lobby hang up.
+- Config: `disableInitialGUM` now also works when prejoin is disabled.
+- Chat: add a message menu with copy, edit, delete and reactions.
+- Polls: add single answer polls and let moderators close a poll.
+- Participants pane: add the visitors list and screen-share moderation.
+- Breakout rooms: let moderators restrict which rooms participants can join.
+- Recording: support more live-streaming services.
+- Moderation, settings and visitors fixes.
+- Shared video, calendar and localization fixes.
+- Stability fixes.
+- Accessibility improvements.
+- Update react-native-webrtc to 155.0.2 and lib-jitsi-meet.
+- Translation updates.
+
+### Android
+
+- Keep the connection alive in the background while waiting to join: the ongoing-conference service now starts before the join.
+- Add support for Bluetooth LE Audio headsets.
+- Target and compile SDK 36.
+
+### iOS
+
+- N/A
+
+### React Native
+
+- Update react-native-webrtc to 155.0.2 and lib-jitsi-meet (13.4.1).
+
+### Flutter
+
+- N/A
+
 # [13.3.4](https://github.com/jitsi/jitsi-meet/releases/tag/mobile-sdk-13.3.4) (2026-11-19)
 
 ## Changes
