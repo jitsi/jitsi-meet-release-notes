@@ -1,6 +1,36 @@
 # Mobile apps Changelog
 
 
+# [26.5.0](https://github.com/jitsi/jitsi-meet/releases/tag/mobile-app-26.5.0) (2026-12-04)
+
+## Changes
+
+[Full changelog](https://github.com/jitsi/jitsi-meet/compare/mobile-app-26.4.0...mobile-app-26.5.0)
+
+### Common
+
+- Chat: add a message menu with copy, edit, delete and reactions.
+- Polls: add single answer polls and let moderators close a poll.
+- Participants pane: add the visitors list and screen-share moderation.
+- Breakout rooms: let moderators restrict which rooms participants can join.
+- Recording: support more live-streaming services.
+- Moderation, settings and visitors fixes.
+- Shared video, calendar and localization fixes.
+- Fix hiding the self view.
+- Fix the year in the recent meetings list.
+- Stability fixes.
+- Accessibility improvements.
+- Translation updates.
+
+### Android
+
+- Keep the connection alive in the background while waiting to join.
+- Add support for Bluetooth LE Audio headsets.
+
+### iOS
+
+- N/A
+
 # [26.4.0](https://github.com/jitsi/jitsi-meet/releases/tag/mobile-app-26.4.0) (2026-10-16)
 
 ## Changes
