@@ -2,6 +2,340 @@
 
 Full changelogs are available in each project's release page: click on one of the releases below, click on Assets and there's the CHANGELOG. 
 
+##  2.0.11653 (2026-12-21)
+- [jitsi-meet 1.0.9754](https://github.com/jitsi/jitsi-meet/releases/tag/stable%2Fjitsi-meet_11653)
+	- New features:
+		- feat(lobby): reply once to an admin query or an invite message with several items (#18830)
+		- feat(iframe): add openPolls command (#18619)
+		- feat(voice-agent): pass a failure's code on in agent.failed (#18685)
+		- feat(custom-panel): send the meeting URL to the AI Studio advisor panel
+		- feat(prejoin): offer phone audio in the join options, and point to it on blocked networks
+		- feat(sdk): add a hook for native video frame processors (#18560)
+		- feat(visitors): add iframe API for visitor promotion requests
+		- feat(video-menu): add a mute button to the participant volume slider
+		- feat(device-selection): offer the audio settings on pre-join and the welcome page
+		- feat(prosody): default a voice agent's fan-in to mix.
+		- feat(prosody): add voice_agent_asap_key_server, refuse userinfo in voice-agent invite URLs (#18423)
+		- feat(device-selection): test the mic and speakers by playing a recording back
+		- feat(prosody): let modules advertise features to clients (#18025)
+		- feat(visitors/native): hide native join meeting dialog so it doesnt reappear in pip
+		- feat(prejoin): check only that the network can reach TURN before joining
+		- feat(device-permissions): explain and guide mic and camera access
+		- feat(chat): add message menu with copy, edit, delete and reactions on mobile (#18300)
+		- feat(prosody): accept mediated invites only from room moderators (#18415)
+		- feat(devices): switch the speaker through one action and report failures.
+		- feat(prosody): accept the mix fan-in and its options in a voice-agent invite (#18375)
+
+	- Fixes:
+		- fix(virtual-background): gate each background type on what the browser can draw (#18834)
+		- fix(chat): hide private message when the sender has left (#18807)
+		- fix(always-on-top): use onKeyDown and ignore repeated key events (#18813)
+		- fix(device-selection): stop the noise suppression label being cut off (#18691)
+		- fix(file-sharing): remove failed uploads from local state (#18792)
+		- fix(toolbox): clear the portal visibility timer when the portal unmounts (#18817)
+		- fix(label): use onKeyDown and ignore repeated key events (#18799)
+		- fix(participants): keep raised-hand queue entries unique
+		- fix(settings): use onKeyDown and ignore repeated key events in SpeakerEntry (#18837)
+		- fix(tests): replace the old name when typing a display name
+		- fix(persistent_lobby): do not destroy the main room again from its own destroy
+		- fix(lobby): log a missing main room at debug level
+		- fix(virtual-background): terminate the inference worker of a dropped effect (#18827)
+		- fix(breakout-rooms): add the mute, jigasi and hidden flags to getRoomsInfo with breakout rooms
+		- fix(external-api): handle desktop in moderation commands (#18800)
+		- fix(calendar-sync): create event links without the URL params
+		- fix(noise-suppression): guard stopEffect when called before startEffect (#18794)
+		- fix(visitors): run next(action) before checking moderator role on PARTICIPANT_UPDATED (#18805)
+		- fix(local-recording): keep file writes scoped to each recording
+		- fix(salesforce): make the link notification action work on native (#18811)
+		- fix(tests): read only the visible number of the visitors count label
+		- fix(tests): do not join the second participant with the token of the first
+		- fix(breakout-rooms): make the lobby work with breakout rooms (#18809)
+		- fix(prosody): return 400 when room query param is missing or empty
+		- fix(recording): notify the new room of a local recording after a room move
+		- fix(recording): open the recording dialog via navigation on native (#18810)
+		- fix(prejoin): make the country picker rows keyboard accessible (#18674)
+		- fix(chat): highlight mobile search matches when the query has extra spaces (#18766)
+		- fix(invite): use onKeyDown and ignore repeated key events (#18768)
+		- fix(external-api): send participantLeft once per participant
+		- fix(jwt): handle participant cleanup and token metadata reset (#18760)
+		- fix(device-selection): read fresh Redux state after getAvailableDevices resolves (#18771)
+		- fix(invite): respect soundsParticipantJoined and read presence from updated state (#18712)
+		- fix(file-sharing): document fileSharing.maxFileSize in bytes
+		- fix(keyboard-shortcuts): ignore auto-repeat keydown events for push-to-talk (#18727)
+		- fix(copy-button): use onKeyDown and ignore repeated key events (#18758)
+		- fix(polls): keep the poll list in place when a vote updates it (#18722)
+		- fix(chat): highlight matches inside links (#18726)
+		- fix(subtitles): close the language dialog before opening the recording dialog (#18728)
+		- fix(visitors): add accessibilityText to conference visitors count label (#18665)
+		- fix(multi-screen): update second-screen title (#18711)
+		- fix(participants-pane): fix stale long press and click handlers
+		- fix(a11y): fix ARIA states in chat, breakout rooms and filmstrip (#18715)
+		- fix(device-selection): clean up AudioInputPreview listener on track change and unmount (#18705)
+		- fix(polls,breakout-rooms): register listeners on direct conference replacement (#18680)
+		- fix(meetings-list): make meeting list item keyboard accessible (#18707)
+		- fix(prosody): remove characters that XML 1.0 does not permit from stanza text (#18782)
+		- fix(filmstrip): show the filmstrip toggle on touch screens
+		- fix(base/ui): make the invite suggestions keyboard accessible (#18655)
+		- fix(prosody): do not send an empty services list in the room metadata (#18729)
+		- fix(shared-video): handle pending video confirmation lifecycle (#18714)
+		- fix(video-quality): sort height thresholds numerically and add unit tests
+		- fix(follow-me): preserve the follower's max stage participants preference (#18701)
+		- fix(face-landmarks): start every detection run afresh (#18608)
+		- fix(base/ui): add missing hook dependencies in dialogs
+		- fix(subtitles): make the language list keyboard accessible (#18656)
+		- fix(calendar-sync): keep the whole Outlook event description (#18686)
+		- fix(base/conference): catch initialGUMPromise rejection when prejoin is visible
+		- fix(virtual-background): revert previewed background when cancelling settings on fresh session
+		- fix(rate-limit): lift the IP limit of a session after the timeout (#18676)
+		- fix(jaas): guard disabledFeatures on SET_DETAILS and in isFeatureDisabled (#18664)
+		- fix(file-sharing): handle failed download responses and credential errors (#18658)
+		- fix(chat): do not resolve a group message from a visitor to a participant (#18723)
+		- fix(visitors): clarify the impact of moving participants to viewer mode
+		- fix(ui): give the clickable input icon an accessible name (#18410)
+		- fix(prosody): start the meeting time limit when the host arrives
+		- fix(av-moderation): reset moderation state when joining a conference (#18696)
+		- fix(deep-linking): use safeDecodeURIComponent for room name to prevent URIError crash
+		- fix(chat): cancel search debounce on tab switch (#18661)
+		- fix(subtitles): ignore conflict error when dialing transcriber
+		- fix(chat): count unread messages when chat is closed (#18650)
+		- fix(conference): add accessibilityText to insecure room name label
+		- fix(authentication): stop waiting for a silent logout that never reports back (#18472)
+		- fix(prosody): keep the features of a session to its meeting (#18698)
+		- fix(polls): match the creator and the voters by their jid as well (#18694)
+		- fix(screen-share): add toggled accessibility label and tooltip to ShareAudioButton
+		- fix(lobby): mock the prejoin functions the lobby screen imports
+		- fix(calendar-sync): make add meeting URL button keyboard accessible (#18432)
+		- fix(a11y): make role="button" controls keyboard accessible (#18433)
+		- fix(base/util): send a new request when doGetJSON retries (#18601)
+		- fix(dynamic-branding): guard PARTICIPANT_ROLE_CHANGED for local moderator only
+		- fix(feedback): propagate errors in sendFeedbackToJaaSRequest (#18615)
+		- fix(dropbox): reject early on OAuth error or missing code (#18627)
+		- fix(chat): highlight multi-word and whitespace-padded search queries on web
+		- fix(prosody): end voice agents ahead of the room-destroyed reports
+		- fix(ios): avoid crash when startRecording gets nil arguments
+		- fix(prosody): check the occupant id of the author of a correction (#18570)
+		- fix(flip): handle a flip only for a new occupant
+		- fix(token-affiliation): set the affiliation only of a new occupant
+		- fix(lobby): set the participant role only on a new occupant
+		- fix(settings): preview only the device in use on Firefox
+		- fix(a11y): keep toolbars and highlight notice in sync with keyboard focus (#18653)
+		- fix(react-native-sdk): add react-dom peer dependency to match react
+		- fix(prejoin): show the device status only for problems no dialog explains
+		- fix(a11y): speaker stats names and highlight notice keyboard support (#18645)
+		- fix(participants-pane): enforce fixed ListItem height and keep visitors header visible
+		- fix(participants-pane): fix crash, flex virtualization layout, and a11y
+		- fix(participants-pane): address PR review feedback for virtualized list
+		- fix(virtual-background): keep Settings open when the preview camera fails (#18387)
+		- fix(authentication): allow only one inline login popup at a time (#18473)
+		- fix(noise-suppression): don't connect the filter of a stopped effect
+		- fix(audio-translation): add aria-pressed to web language selector item
+		- fix(gifs): clone gifList Map in reducer to preserve Redux immutability
+		- fix(a11y): don't run button actions twice on Space (#18501)
+		- fix(noise-suppression): update toggled accessibility text
+		- fix(feedback): read iAmRecorder from Redux config instead of global config
+		- fix(chat): count native unread messages without last-read marker
+		- fix(dropbox): clean up OAuth listener and reject on blocked or closed popup
+		- fix(calendar-sync): make web sign-in button keyboard accessible
+		- fix(prosody): block the translation key in the room metadata API
+		- fix(tracks): skip the background effect for screen share tracks
+		- fix(polls): move focus when the same option is requested again
+		- fix(e2ee): add accessibilityText to conference E2EE status label
+		- fix(file-sharing): add accessibilityLabel to file sharing toolbar button
+		- fix(ui): pass missing values to notifications and native icon avatars (#18538)
+		- fix(settings): save only the userInfo fields set in the URL
+		- fix(base/util): keep = signs in URL param values (#18374)
+		- fix(participants): use the right participant data in overwriteNames and the mobile leave event (#18373)
+		- fix(prosody): skip storage writes for jitsi-anonymous users
+		- fix(config): do not let the URL enable watchRTC or set its API key or token (#18571)
+		- fix(no-audio-signal): translate the switch to the detected microphone
+		- fix(polls): use onKeyDown for poll creation keyboard navigation (#18430)
+		- fix(google-api) keep retries on their own cooldown
+		- fix(base/util): safely handle malformed percent-encoded URIs in getDecodedURI (#18458)
+		- fix(calendar-sync) fetch every Outlook calendar page
+		- fix(virtual-background): preserve concurrent uploads (#18480)
+		- fix(av-moderation): isolate state when disabling media moderation
+		- fix(breakout-rooms): move only participants of the own conference (#18568)
+		- fix(file-sharing): fix keyboard handling on dropzone and upload button
+		- fix(a11y): meeting view controls and desktop picker (#18576)
+		- fix(salesforce): add accessibility labels to native salesforce dialog (#18205)
+		- fix(android): route audio to Bluetooth LE Audio headsets (#18510)
+		- fix(chat): prevent Escape in chat search from closing chat panel
+		- fix(video-menu): pace mute everyone to stay under the prosody rate limit
+		- fix(chrome-extension-banner): fix keyboard activation of install button (#18449)
+		- fix(chrome-extension-banner): hide banner only when width is not enough
+		- action type constants (#18500)
+		- fix(chat): don't put tab panels first in the page's tab order
+		- fix(video-menu): add accessibility label to native connection status button
+		- fix(native): add toggled accessibility label to screen sharing buttons
+		- fix(conference): add accessibility roles and labels to native conference header and indicators
+		- fix(audio-mode): add accessibility role and selected state to audio route picker items
+		- fix(breakout-rooms): pass titleKey to native breakout room name prompt
+		- fix(video-menu): dynamically update accessibility label in native ask unmute button
+		- fix(shared-video): add toggled accessibility label to native shared video button
+		- fix(toolbox): add accessibility label to native custom option button
+		- fix(video-menu): use room name for native send to breakout room accessibility label
+		- fix(toolbox): add dynamic accessibility labels to native toggle self view button
+		- fix(toolbox): add dynamic accessibility labels to native low bandwidth mode button
+		- fix(speakerstats): Send the most recent face landmarks to an occupant that joins (#18550)
+		- fix(native): add accessibility labels to search inputs
+		- fix(settings): don't play the speaker test sound on every key press
+		- fix(tracks): guard against missing local video track in toggleCamera
+		- fix(shared-video): support YouTube Live URLs in shared video
+		- fix(chat): make the chat search controls keyboard accessible
+		- fix(speaker-stats): prevent dialog dismissal on Enter key (#18364)
+		- fix(redux): fix middleware and state listeners that misuse the redux helpers
+		- fix(redux): stop mutating state in the av-moderation and filmstrip reducers
+		- fix(invite): prevent false success notification when clipboard copy fails
+		- fix(visitors): relay only chat from visitors to the main room (#18533)
+		- fix(prosody): accept only known values in the jibri and dial iq filters (#18537)
+		- fix(tests): read autoModerator from the moderation expectations
+		- fix(prosody): Limit the size of the JID cache keys and of the speakerstats input (#18531)
+		- fix(tests): re-locate the knocking notification on every poll
+		- fix(allowners): mark only the occupant joining the room for promotion
+		- fix(video-menu): put the volume slider name on the slider itself
+		- fix(lang): remove stray whitespace in English strings (#18455)
+		- fix(conference): reset per-conference state when the conference is left (#18303)
+		- fix(config): type the whitelisted options that IConfig was missing (#18014)
+		- fix(visitors): do not send a poll update back to the visitor node of the vote
+		- fix(prosody): do not destroy a new room from a stale cleanup timer
+		- fix(conference): honor initial mute options when switching rooms (#18456)
+		- fix(android): lobby connection drops in background on Android 16- #18490
+		- fix(tests): wait for the sender's own message and send chat with Return
+		- fix(screen-share): share system audio from the desktop app on macOS.
+		- fix(prejoin): apply the prejoin selector check to the URL override (#18443)
+		- fix(prosody): load muc_resource_validate in the example and visitor configs (#18442)
+		- fix(base/react): add accessibility role support to native Container and AvatarListItem (#18399)
+		- fix(recording): add accessibility role to native highlight dialog header
+		- fix(i18n): pass and use interpolation values in two accessibility labels
+		- fix(visitors): add accessibility role to native visitors queue header
+		- fix(native): add toggled accessibility label to raise hand buttons
+		- fix(participants-pane): add accessibility role to native list section headers
+		- fix(ios/sdk): raise PiP view zPosition only while in PiP
+		- fix(audio): recover blocked autoplay and stale volume on audio elements.
+		- fix(prosody): keep the public key cache when the key server is set again (#18395)
+		- fix(settings): add accessibility role to native settings section headers
+		- fix(native): add accessibility role to native bottom sheet headers
+		- fix(large-video): hide local participant on native stage when self view is hidden (#18380)
+		- fix(base/conference): signal CONFERENCE_LEFT on replaced-participant kick (#18378)
+		- fix(welcome): add accessibility role and busy state to native join button
+		- fix(base/react): add accessibility labels and roles to navigate section list
+		- fix(base/dialog): add accessibility labels to native confirm and alert dialog buttons
+		- fix(visitors): add accessibility label to native join meeting dialog button
+		- fix(connection-indicator): add accessibility label to native connection indicator
+		- fix(video-menu): add accessibility labels to native mute dialog switches
+		- fix(base/react): add accessibility role and label to native Link component
+		- fix(visitors) fix always-false affiliation guard
+		- fix(conference): avoid mutating analytics config
+		- fix(conference): keep the recent list duration when a background tab is closed
+		- fix(config): run the page cleanup on pagehide with disableBeforeUnloadHandlers
+		- fix(dynamic-branding): strip path fill from native custom icons
+		- fix(redux): keep a setting changed right before the tab is hidden
+		- fix(redux): keep a setting changed right before the page is left
+
+	- Translation updates:
+		- add missing French translations (#18832)
+		- add French translation for mediaPermissions section
+		- add French translation for audioTest section
+		- Dutch translation file updated
+		- Updated Swedish (#18692)
+		- update German translation (#18713)
+		- complete and correct the Swedish translation (#18578)
+		- Update Catalan translation (139 strings) (#18617)
+		- add Japanese translation for audioTest section
+		- Update Catalan translation (8 strings) (#18403)
+		- add zh-TW client requirements strings (#18427)
+		- Update Azerbaijani localization (#18493)
+		- update German translation (#18424)
+		- update German translation
+		- Dutch language file updated.
+		- update German translation (#18386)
+		- Update Catalan translation
+		- Update Azerbaijani localization (#18335)
+
+
+	lib-jitsi-meet
+	- New features:
+		- feat(RTC): tell a stream effect when it is removed from its track (#3218)
+		- feat(RTC): expose the buffered amount of the bridge channel (#3219)
+		- feat(recording): add the forbidden recording error (#3217)
+		- feat(JitsiConference): let the app choose how the JVB session recovers from ICE failures
+		- feat(e2ee): guesstimate when mimeType is supported (#3195)
+		- feat(statistics): add an ICE connectivity check
+		- feat(RTC): support bridge mid demux on React Native
+		- feat(RTC): report the camera and mic permission state and denial reason (#3177)
+		- feat(RTC): switch the audio output through an AudioOutputManager (#3182)
+
+	- Fixes:
+		- fix(connectivity): Re-evaluate streaming status on signalling mute on all browsers (#3210)
+		- fix(sdp): match SDP values exactly instead of by prefix or substring (#3209)
+		- fix(sdp): use exact SSRC token matching in removeGroupsWithSSRC String.indexOf performs substring matching, which wrongly removes SSRC groups that merely contain the digits as part of a longer SSRC. Split on whitespace and match tokens exactly. (#3208)
+		- fix(xmpp): read the message text only from a body in the message namespace
+		- fix(xmpp): read a subject change only in the message namespace
+		- fix(xmpp): always handle an unavailable presence
+		- fix(xmpp): match the room elements by their own namespace
+		- fix(connectivity): reset JVB ICE retries after stable recovery
+		- fix(qualitycontrol): Don't switch to AV1 on mobile when limited by CPU
+		- fix(browser): Don't use VP9 for sending on Firefox 154-162
+		- fix(xmpp): change the subject only on a subject message
+		- fix(ScreenObtainer): restrict own audio in Electron 43.4+
+		- fix(RTC): keep the remote audio wedge streak when the source is muted
+		- fix(connectivity): don't report an interruption when Jicofo ends an idle session
+		- fix(xmpp): read stanza children as direct children (#3185)
+		- fix(xmpp): read the muc#user element as a direct child of the presence (#3184)
+		- fix(JitsiConference): decline an invalid P2P offer (#3183)
+		- fix(RTC): keep Firefox desktop simulcast encodings in order on Firefox 134+
+		- fix(e2ee): do not send the key twice to a peer that enables E2EE (#3179)
+
+- [jicofo 1.0-1251](https://github.com/jitsi/jicofo/releases/tag/stable%2Fjitsi-meet_11653)
+	- New features:
+		- Redirect only requested visitors when visitors.byTokenOnly is set
+		- Use a random shared document name by default
+
+	- Fixes:
+		- Do not wait for feature discovery with participantLock held, copy only known transport elements. (#1369)
+		- fix(xmpp): accept presence subscriptions from the configured client proxy (#1365)
+		- Require TLS for XMPP connections to a non-loopback host. (#1366)
+		- Do not log the stream key and the app data of a Jibri IQ. (#1362)
+		- Do not start a JVB health check while the previous one runs (#1361)
+		- Reduce false positives in the lost bridges metric (#1357)
+		- Expire the remote endpoints of a participant whose allocation fails (#1356)
+		- Move the remote endpoints to the new relays after a cascade repair (#1355)
+		- Signal the first participant of a new bridge to all bridges (#1354)
+		- Repair the bridge cascade when a session is removed (#1353)
+		- Validate source names and register voice agent sources in the source map (#1352)
+		- Stop the conference when the focus is kicked from the MUC (#1347)
+		- Relay a resource-constraint MUC error to the client (#1351)
+		- Give translation sources new SSRCs when another bridge injects them (#1349)
+
+- [jitsi-videobridge 2.3-388-g12f06af94](https://github.com/jitsi/jitsi-videobridge/releases/tag/stable%2Fjitsi-meet_11653)
+	- New features:
+		- Limit the rate of forwarded endpoint messages for each sender. (#2534)
+		- Make the curve of the DTLS certificate key configurable. (#2530)
+		- Enable cryptex by default. (#2517)
+		- Negotiate DTLS 1.3 with the X25519MLKEM768 post-quantum key exchange. (#2451)
+
+	- Fixes:
+		- Do not create a packet cache on a lookup.
+		- Avoid a quadratic cost for long lists of selected sources. (#2535)
+		- Update ice4j to 3.2-33-g1f5aa35. (#2531)
+		- Limit the number of cached video types. (#2524)
+		- Update ice4j to 3.2-30-gb32b382. (#2529)
+		- Count every packet from the peer bridge as relay activity. (#2525)
+		- Re-run the allocation when the video type of a source changes. (#2527)
+		- Do not keep DTLS keying material after the SRTP keys are derived. (#2521)
+		- Require the extended master secret for DTLS 1.2. (#2523)
+		- Reduce false positives in the lost bridges metric of jicofo (#2516)
+		- Export a listed source name only from the endpoint that it names. (#2509)
+		- Limit the rate of NACK retransmissions. (#2511)
+		- Send an alert when DTLS certificate or SRTP profile checks fail. (#2512)
+		- Serialize all bridge channel messages with Jackson. (#2513)
+		- Reject endpoint IDs that are not plain tokens. (#2515)
+		- Export all audio to a transcriber that has text-translation languages (#2508)
+		- Handle exceptions from code called by the congestion control engine. (#2496)
+		- Use RTX for retransmissions and probing with SSRC rewriting. (#2495)
+		- Limit the log of failed SCTP sends for each endpoint. (#2504)
+		- Leave room around a padding packet in its buffer. (#2494)
+
 ##  2.0.11509 (2026-11-16)
 - [jitsi-meet 1.0.9644](https://github.com/jitsi/jitsi-meet/releases/tag/stable%2Fjitsi-meet_11509)
 	- New features:
